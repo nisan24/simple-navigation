@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<form method="post" class="w-25 m-auto">
+    {% csrf_token %}
+  <div class="form-group">
+    <label for="nameInput">Name</label>
+    <input type="text" class="form-control" id="nameInput" aria-describedby="nameHelp" name= "name">
+  </div>
+
+    <div class="form-group">
+        <label for="exampleFormControlTextarea1">Example textarea</label>
+        <textarea class="form-control" id="exampleFormControlTextarea1" rows="3" name= "text"></textarea>
+    </div>
+
+    <select class="form-select form-select-lg mb-3" aria-label="Large select example" name="select">
+    <option selected>Open this select menu</option>
+    <option value="1">One</option>
+    <option value="2">Two</option>
+    <option value="3">Three</option>
+    </select>
+
+
+
+<br>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+
+
+<h1> ---------------------- </h1>    
+
+    
+<h1> {{name}} </h1>
+<h1> {{text}} </h1>
+<h1> {{select}} </h1>
+
+
+{% endblock content %}
+

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load crispy_forms_tags %}
+
+{% block content %}
+
+<form method="post" class="w-25 m-auto" enctype="multipart/form-data">
+    {% csrf_token %}
+    {{form | crispy}}
+<br>
+<div class="m-auto">
+    <button type="submit" class="btn btn-primary">Submit</button>
+</div>
+</form>
+
+{% endblock content %}

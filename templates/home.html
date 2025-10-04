@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+    <h1>This is Home Page</h1>
+
+    <h1><a href="{% url 'about' 2  %}">Go to Navigation 
+        About Page</a></h1>
+
+    <img src="{% static 'picture_1.jpg' %}" alt="Home Image"/>
+    <img  class="max-width: 50%", src="{% static 'picture_2.jpg' %}" alt="Home Image"/>
+
+{% endblock content %}

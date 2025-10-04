@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    <title>Contact Page</title>
+{% endblock %}
+
+{% block content %}
+    <h1><a href="/">Go to Home Page</a></h1>
+    <h1><a href="{% url 'about' id=2 %}">Go to About Page</a></h1>
+    <h1><a href="/navigation/contact/">Go to Contact Page</a></h1>
+
+
+    <h1>This is Contact Page</h1>
+    <h2>My name is {{ name }}</h2>
+    <h2>My age is {{ age }}</h2>
+    <h2>I live in {{ city }}</h2>
+    <h2>My lucky numbers are:</h2>
+    
+    <ul style="list-style-type:none">
+        {% for i in list %}
+            <li>{{ i }}</li>
+        {% endfor %}
+    </ul>
+
+    <!-- Conditional Statement -->
+    {% if age < 18 %}
+        <h2>You are a minor.</h2>
+    {% elif age >= 18 and age < 65 %}
+        <h2>You are an adult.</h2>
+    {% else %}
+        <h2>You are a senior citizen.</h2>
+    {% endif %}
+
+    <h2>Courses I am enrolled in:</h2>
+    <ul>
+        {% for course in courses %}
+            <li>{{ course.course_name}} - Duration: {{ course.duration }}</li>
+        {% endfor %}   
+    </ul>
+
+
+        {{name | length }} <br>
+        {{name | upper}}
+        {{name | lower}}
+        {{name | title}}
+        {{name | capfirst}}
+
+        <br>
+
+        {{name | truncatechars:12}}
+        <br>
+        {{name | truncatewords:1}}
+        <br>
+        {{name | wordcount}}
+        <br>
+        {{name | slice:3}}
+        <br>
+        {{name | wordwrap:1}}
+
+        <br>
+
+    {{time}} <br>
+    {{time | time:"H:i:s"}} <br>
+    {{time | date:"D d M Y"}} <br>
+    {{time | date:"d-m-Y"}}<br>
+    {{time | date:"d/m/Y"}}<br>
+    {{time | date:"d.m.Y"}}<br>
+    {{time | date:"d M Y"}}<br>
+    {{time | date:"d F Y"}}<br>
+    {{time | date:"l, d F Y"}}<br>
+    {{time | date:"l, d F Y H:i:s A"}}<br>
+    <br>
+
+    {{name | cut:" "}} <br>
+    {{name | default:"No Name"}} <br>
+
+    {{time | timesince}}
+    <br>
+    {{lorem | truncatechars:30}} <br>
+    {{lorem | truncatewords:20}}
+
+
+
+{% endblock %}
+
